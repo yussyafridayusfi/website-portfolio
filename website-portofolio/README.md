@@ -3,7 +3,7 @@
 A full-screen, section-by-section portfolio for **Yussyafrida C.R.**, built with React and
 Vite. The home page uses CSS Scroll Snap: six sections fill the viewport, with a fixed
 header, a reading-progress line and a section rail. Longer sections scroll internally rather
-than clipping their content. The site also presents five curated GitHub projects in a
+than clipping their content. The site also presents four curated GitHub projects in a
 responsive card grid, each with its own detail page, a skills section grouped by evidence, a
 live repository explorer, a print-friendly CV, two languages (English and Indonesian), and a
 light/dark theme.
@@ -78,7 +78,7 @@ website-portofolio/
 │   │   ├── CvDocument.jsx       # the CV content, shared by print and the /cv route
 │   │   └── CvPage.jsx           # on-screen CV preview (/cv) with download + print
 │   ├── config/
-│   │   ├── portfolio.js         # profile, skills, five projects, featured slugs
+│   │   ├── portfolio.js         # profile, skills, four projects, featured slugs
 │   │   └── ui.js                # all interface strings, in English and Indonesian
 │   ├── i18n/
 │   │   └── LanguageContext.jsx  # language state, persistence, document lang
@@ -113,7 +113,7 @@ Everything a visitor reads comes from two files:
     hidden below `sm` because the introduction already states the location.
   - `skillGroups` — professional background, demonstrated in public projects,
     currently developing. Every item has a localized note.
-  - `projects` — the curated five. Neutral fields (`slug`, `name`, `tech`, `links`,
+  - `projects` — the curated four. Neutral fields (`slug`, `name`, `tech`, `links`,
     `image`) sit beside localized text in `en` and `id`.
   - `featuredRepoSlugs` — repos excluded from the explorer.
 - `src/config/ui.js` — navigation, buttons, section headings, explorer states,
@@ -198,7 +198,7 @@ names such as GitHub, Node.js and PostgreSQL stay unchanged.
 - `/` — the full-screen home page.
 - `/projects/<slug>` — the full project narrative: problem, approach, what it does,
   how it works, implementation decisions, data model, challenges and limitations.
-- The five project cards link to these pages. The cards themselves stay short; the
+- The four project cards link to these pages. The cards themselves stay short; the
   length is moved behind one click.
 - Page routes use the History API, so URLs stay clean. Hashes are reserved for in-page
   section links (`/#projects`, `/#contact`).
@@ -219,7 +219,7 @@ the explorer shows six repositories with a clear “Show all” control.
 - Calls `https://api.github.com/users/yussyafridayusfi/repos?sort=updated&per_page=100`
   on first load, then reuses a 5-minute `sessionStorage` cache.
 - Filters out forks and archived repositories.
-- Excludes the five featured projects so nothing appears twice.
+- Excludes the four featured projects so nothing appears twice.
 - Provides search, language filter (with counts), and sort by recent activity or name.
 - Shows six repositories at a time; **Show all** expands the full list and **Show
   fewer** collapses it again. Changing search, language or sort keeps the current
@@ -262,7 +262,7 @@ can never disagree:
 - profile summary (the public paragraphs plus the 2025 internal innovation award,
   which is deliberately kept off the public About section)
 - technical skills grouped by evidence
-- five selected projects with stack and repository URL
+- four selected projects with stack and repository URL
 - contact section
 
 It deliberately contains **no education or employment history**, and no invented
@@ -323,18 +323,17 @@ No `gh-pages` branch and no manual `dist` commit are needed.
 
 ---
 
-## Why these five projects
+## Why these four projects
 
 All current public repositories were inspected, including READMEs, file trees and
 source files. Selection favoured working code, backend logic, data modelling and
-documentation over stars or commit counts. The profile currently has **27 public
-repositories, none forked or archived**; after excluding the five featured projects,
-**22 appear in the explorer**.
+documentation over stars or commit counts. The profile currently has **20 public
+repositories, none forked or archived**; after excluding the four featured projects,
+**16 appear in the explorer**.
 
 | Project | Evidence in the repository | Why it is featured |
 |---|---|---|
 | **sembarang-budal** | Vue 3 + Express + SQLite; 25 commits; `FEATURES.md` documents reproduced bugs; live demo returns 200 | Only complete full-stack system: cache strategy, upstream resilience, schema design, deployment |
-| **HealthLogHistory** | Node 22 + TypeScript; OpenAPI 3.1; Postman collection; `node:test` parser suite; dedupe ordering | Strongest backend discipline: contract-first design, idempotency, deterministic parsing |
 | **summary-podcast** | Express + Drizzle + Postgres + Vue 3; committed migrations; scoped CRUD | Clearest evidence of data modelling and API design around a real ORM |
 | **Simple-Laravel-Api** | Laravel controllers, routes, migration, token auth | Direct evidence for the Laravel/PHP background; compact and readable |
 | **Spotify-EDA-TaylorSwift** | 27 code cells: pandas, seaborn, NLTK, WordCloud | Supporting evidence of data cleaning and exploratory analysis |
@@ -346,15 +345,13 @@ repositories, none forked or archived**; after excluding the five featured proje
 - **api-express** — description claims a CRUD API with SQL Server, but `server.js`
   only returns a welcome message, and `node_modules` is committed. The claim is not
   supported by the code, so it is not presented.
-- **nodejs-api-cleanarch**, **opencode-chat** — no usable source in the repository tree.
 - **Netflix-EDA-part-1** — README credits a Kaggle notebook as its source.
 - **Data-Analysis-HowTo** — self-described learning roadmap; appears in the explorer.
 - **Testing-selenium** — one Behave feature, but a committed `venv/` and
   `chromedriver.exe`; not held up as a portfolio project.
-- **LearnVue3, Learn-JS, Learn-React, Learn-Go, React-Playground, intro-nextjs-react,
-  Learn-Tableau, Learn-Data-Analyst-365, ReadFileNodeProject,
-  3-column-preview-card-component, VS-CodeExtension, this-is-pack,
-  create-go-hello-module** — tutorials or exercises.
+- **LearnVue3, intro-nextjs-react, Learn-Tableau, Learn-Data-Analyst-365,
+  ReadFileNodeProject, 3-column-preview-card-component, VS-CodeExtension,
+  this-is-pack** — tutorials or exercises.
 - **yussyafridayusfi** — GitHub profile configuration repository.
 
 These still appear in the explorer (filtered by fork/archived status), because
@@ -410,14 +407,14 @@ explorer automatically.
   overflowing sections and hides at their end. Reduced motion reports
   `scroll-behavior: auto` and lands on the target section without an animated glide.
 - Project detail pages disable snapping, scroll normally inside `#scroll-root`, hide the
-  rail/progress line, and reach the footer. All five detail pages were checked at 320,
+  rail/progress line, and reach the footer. All four detail pages were checked at 320,
   390, 768 and 1440 px without horizontal overflow or clipped tables.
 - The project grid renders **1 / 2 / 3 columns** at 390 / 768 / 1024 px.
 - Skills tabs work with mouse and keyboard (Arrow keys, Home, End); the panel and
   `aria-selected` follow focus.
 - About details expand in place; the explorer shows six rows, expands to 22, and
   collapses again.
-- Explorer tested with live data (22 other repositories), search, language filter,
+- Explorer tested with live data (16 other repositories), search, language filter,
   empty state, network failure, 403 rate limit with reset time, timeout and retry.
 - Language toggle updates visible copy, `<html lang>`, relative dates, the CV and
   `localStorage`; project pages keep the selected language. Indonesian hides the award
@@ -425,7 +422,7 @@ explorer automatically.
 - Project detail page loads its screenshot (1600 × 1000, natural width confirmed) and
   falls back to the labelled cover for projects without one.
 - Print CSS rendered with Playwright: 2 A4 pages in English and Indonesian; summary,
-  award and skills on page 1, all five projects and contact across pages 1–2; no clipped
+  award and skills on page 1, all four projects and contact across pages 1–2; no clipped
   text or broken entries.
 - CV feature (Playwright, Chromium): "Show my CV" (EN) / "Lihat CV saya" (ID) opens
   `/cv` with the correct document title and the active language's copy; the preview

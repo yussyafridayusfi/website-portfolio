@@ -36,31 +36,35 @@ export default function ContactSection() {
           <div className="md:col-span-5">
             <p className="max-w-md text-[0.975rem] text-muted">{t.contact.body}</p>
 
-            <a
-              href={`mailto:${profile.links.email}?subject=${encodeURIComponent(t.contact.subject)}`}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-bg transition-opacity hover:opacity-85"
-            >
-              {t.contact.emailCta}
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+            <div className="mt-6 flex flex-col items-start gap-4">
+              <a
+                href={`mailto:${profile.links.email}?subject=${encodeURIComponent(t.contact.subject)}`}
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-bg transition-opacity hover:opacity-85"
+              >
+                {t.contact.emailCta}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
 
-            <button
-              type="button"
-              onClick={() => navigate('/cv')}
-              className="mt-4 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
-            >
-              <Eye size={15} aria-hidden="true" />
-              {t.contact.showCv}
-            </button>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('/cv')}
+                  className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+                >
+                  <Eye size={15} aria-hidden="true" />
+                  {t.contact.showCv}
+                </button>
 
-            <a
-              href={`${BASE}${cvFiles[lang] ?? cvFiles.en}`}
-              download
-              className="mt-4 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
-            >
-              <Download size={15} aria-hidden="true" />
-              {t.contact.downloadCv}
-            </a>
+                <a
+                  href={`${BASE}${cvFiles[lang] ?? cvFiles.en}`}
+                  download
+                  className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+                >
+                  <Download size={15} aria-hidden="true" />
+                  {t.contact.downloadCv}
+                </a>
+              </div>
+            </div>
           </div>
 
           <ul className="md:col-span-7 md:border-l md:border-rule md:pl-12">

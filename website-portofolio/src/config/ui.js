@@ -51,7 +51,7 @@ export const ui = {
       label: 'Projects',
       title: 'Selected work',
       description:
-        'Five repositories chosen from the public profile because they show working code rather than finished tutorials. Projects that were lessons, forks, or unfinished experiments were left out. Each description is drawn from the source in the repository.',
+        'Four repositories chosen from the public profile because they show working code rather than finished tutorials. Projects that were lessons, forks, or unfinished experiments were left out. Each description is drawn from the source in the repository.',
       more: 'Everything else is in the live repository explorer below.',
       read: 'Read project',
       source: 'Source',
@@ -71,7 +71,7 @@ export const ui = {
       label: 'Repositories',
       title: 'Other public repositories',
       description:
-        'Pulled live from the GitHub REST API — forks and archived repositories are filtered out. The five projects above are excluded here so nothing is listed twice. Repository names, languages and dates come straight from the API; nothing is ranked by star count.',
+        'Pulled live from the GitHub REST API — forks and archived repositories are filtered out. The four projects above are excluded here so nothing is listed twice. Repository names, languages and dates come straight from the API; nothing is ranked by star count.',
       search: 'Search repositories',
       searchLabel: 'Search repositories',
       languageLabel: 'Filter by language',
@@ -214,7 +214,7 @@ export const ui = {
       label: 'Proyek',
       title: 'Karya pilihan',
       description:
-        'Lima repositori yang dipilih dari profil publik karena menunjukkan kode yang berjalan, bukan tutorial yang sudah selesai. Proyek yang berupa latihan, fork, atau eksperimen yang belum selesai tidak dimasukkan. Setiap deskripsi diambil dari kode di repositori.',
+        'Empat repositori yang dipilih dari profil publik karena menunjukkan kode yang berjalan, bukan tutorial yang sudah selesai. Proyek yang berupa latihan, fork, atau eksperimen yang belum selesai tidak dimasukkan. Setiap deskripsi diambil dari kode di repositori.',
       more: 'Sisanya ada di penjelajah repositori langsung di bawah.',
       read: 'Baca proyek',
       source: 'Sumber',
@@ -234,7 +234,7 @@ export const ui = {
       label: 'Repositori',
       title: 'Repositori publik lainnya',
       description:
-        'Diambil langsung dari GitHub REST API — fork dan repositori yang diarsipkan disaring. Lima proyek di atas dikecualikan agar tidak ada yang tercantum dua kali. Nama, bahasa, dan tanggal repositori berasal langsung dari API; tidak ada peringkat berdasarkan jumlah bintang.',
+        'Diambil langsung dari GitHub REST API — fork dan repositori yang diarsipkan disaring. Empat proyek di atas dikecualikan agar tidak ada yang tercantum dua kali. Nama, bahasa, dan tanggal repositori berasal langsung dari API; tidak ada peringkat berdasarkan jumlah bintang.',
       search: 'Cari repositori',
       searchLabel: 'Cari repositori',
       languageLabel: 'Saring berdasarkan bahasa',

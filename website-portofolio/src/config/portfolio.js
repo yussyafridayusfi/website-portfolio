@@ -190,18 +190,6 @@ export const skillGroups = [
         note: { en: 'Interfaces for full-stack projects', id: 'Antarmuka untuk proyek full-stack' },
       },
       {
-        name: 'OpenAPI 3.1',
-        note: { en: 'A testable API contract', id: 'Kontrak API yang bisa diuji' },
-      },
-      {
-        name: 'Postman',
-        note: { en: 'Request collections with assertions', id: 'Koleksi request dengan assertion' },
-      },
-      {
-        name: 'node:test',
-        note: { en: 'Unit tests for the message parser', id: 'Unit test untuk parser pesan' },
-      },
-      {
         name: 'Python / pandas',
         note: { en: 'Data cleaning and analysis in notebooks', id: 'Pembersihan dan analisis data di notebook' },
       },
@@ -221,7 +209,7 @@ export const skillGroups = [
       },
       {
         name: 'Testing depth',
-        note: { en: 'From a single test file toward broader coverage', id: 'Dari satu file test menuju cakupan yang lebih luas' },
+        note: { en: 'Building toward automated test coverage', id: 'Membangun cakupan test otomatis' },
       },
       {
         name: 'Python for data analysis',
@@ -232,7 +220,7 @@ export const skillGroups = [
 ]
 
 /**
- * The five curated projects. Card copy is intentionally short; the full
+ * The four curated projects. Card copy is intentionally short; the full
  * technical narrative lives on /projects/<slug>.
  */
 export const projects = [
@@ -328,91 +316,6 @@ export const projects = [
           'Pada hosting serverless, filesystem bersifat sementara, sehingga cache berada di /tmp dan hilang saat cold start. Area di-scrape terlebih dahulu ke file seed yang dimuat saat startup.',
           'Background top-up dinonaktifkan di serverless karena proses dibekukan setelah respons dikirim.',
           'Repositori tidak menyertakan test suite otomatis; kebenaran dijelaskan melalui reproduksi bug yang didokumentasikan.',
-        ],
-      },
-    },
-  },
-  {
-    slug: 'HealthLogHistory',
-    name: 'HealthLogHistory',
-    tech: ['Node 22', 'TypeScript', 'Baileys', 'Google Sheets API', 'OpenAPI 3.1', 'Postman', 'node:test'],
-    links: {
-      repo: 'https://github.com/yussyafridayusfi/HealthLogHistory',
-    },
-    image: '',
-    en: {
-      summary: 'A WhatsApp-to-spreadsheet pipeline that parses health readings deterministically and never logs the same message twice.',
-      problem:
-        'Manually retyping health readings into a spreadsheet is tedious and error-prone, but a misread blood-sugar value is a real problem — an LLM that hallucinates a number is worse than no automation at all.',
-      solution:
-        'A WhatsApp listener that parses a fixed message format deterministically, appends it to Google Sheets, and replies with a receipt so a wrong value is visible immediately.',
-      highlights: [
-        'Deterministic line parser with key aliases; ambiguity produces a warning rather than a guess',
-        'Idempotency keyed by message id, recorded only after a successful append, so a Sheets outage leaves the message retryable',
-        'OpenAPI 3.1 contract plus a Postman collection, so the write path can be exercised without a logged-in WhatsApp session',
-      ],
-      detail: {
-        how: [
-          'A transport layer (Baileys) converts an incoming message into a canonical message event. Everything downstream — parse, dedupe, append — is driven by that shape.',
-          'A local HTTP endpoint accepts the same event, which is what makes the pipeline testable without WhatsApp running: the Postman collection posts a captured message and asserts on the outcome.',
-          'The whole write path is one function: dedupe, parse, append, then remember the message id. The id is stored last, so a failure at the spreadsheet leaves the message eligible for retry.',
-        ],
-        decisions: [
-          'The contract is the message event, not the WhatsApp payload, so only one small module knows about Baileys. Moving to the official Cloud API would mean writing one new mapping and nothing else.',
-          'Parsing is deterministic on purpose. Where a value is ambiguous the sender gets a warning back rather than a silent correction.',
-          'Dry-run is the default: rows are parsed and logged but not written until a spreadsheet id is configured and verified.',
-          'Google API failures are rewritten into actionable messages — a 403 after a successful read means the service account was shared as Viewer instead of Editor, and the error says so.',
-        ],
-        schema: [
-          'Append-only rows: received_at, measured_at, time_check_local, blood_sugar, unit, notes, sender_id, sender_name, wa_message_id and the raw message text.',
-          'The header row and sheet tab are created on first live start, because a new spreadsheet ships with a single Sheet1 tab rather than the expected name.',
-        ],
-        challenges: [
-          'Duplicate delivery is a certainty rather than an edge case: a reconnected WhatsApp socket replays recent history, which would silently duplicate a medical reading.',
-          'Date and time are the hardest part of the format. Missing am/pm, dotted markers such as “a.m.”, a missing date, or the word “yesterday” all resolve through explicit rules with warnings, and each case is covered by a test.',
-        ],
-        limitations: [
-          'The dedupe store is a single JSON file, which is correct for one process and would need SQLite or Redis if more than one ever ran.',
-          'The transport is an unofficial WhatsApp client, which is why the README documents the migration path to the official API.',
-          'The project runs locally; there is no hosted instance to demonstrate.',
-        ],
-      },
-    },
-    id: {
-      summary: 'Pipeline WhatsApp ke spreadsheet yang mem-parsing bacaan kesehatan secara deterministik dan tidak mencatat pesan yang sama dua kali.',
-      problem:
-        'Mengetik ulang hasil pemeriksaan kesehatan ke spreadsheet membosankan dan rawan salah, tetapi nilai gula darah yang salah baca adalah masalah nyata — LLM yang berhalusinasi angka lebih buruk daripada tidak ada otomasi sama sekali.',
-      solution:
-        'Listener WhatsApp yang mem-parsing format pesan tetap secara deterministik, menambahkannya ke Google Sheets, dan membalas dengan tanda terima agar nilai yang salah langsung terlihat.',
-      highlights: [
-        'Parser baris deterministik dengan alias key; ambiguitas menghasilkan peringatan, bukan tebakan',
-        'Idempotensi berdasarkan message id, dicatat hanya setelah append berhasil, sehingga gangguan Sheets membuat pesan bisa dicoba ulang',
-        'Kontrak OpenAPI 3.1 plus koleksi Postman, sehingga jalur tulis bisa diuji tanpa sesi WhatsApp yang login',
-      ],
-      detail: {
-        how: [
-          'Lapisan transport (Baileys) mengubah pesan masuk menjadi event pesan kanonik. Semua komponen berikutnya — parse, dedupe, append — digerakkan oleh bentuk itu.',
-          'Endpoint HTTP lokal menerima event yang sama, sehingga pipeline bisa diuji tanpa WhatsApp berjalan: koleksi Postman mengirim pesan tertangkap dan meng-assert hasilnya.',
-          'Seluruh jalur tulis adalah satu fungsi: dedupe, parse, append, lalu ingat message id. Id disimpan terakhir, sehingga kegagalan di spreadsheet membuat pesan masih bisa dicoba ulang.',
-        ],
-        decisions: [
-          'Kontraknya adalah event pesan, bukan payload WhatsApp, sehingga hanya satu modul kecil yang tahu tentang Baileys. Pindah ke Cloud API resmi berarti menulis satu mapping baru dan tidak ada yang lain.',
-          'Parsing sengaja deterministik. Jika nilai ambigu, pengirim mendapat peringatan, bukan koreksi diam-diam.',
-          'Dry-run adalah default: baris di-parse dan dicatat tetapi tidak ditulis sampai spreadsheet id dikonfigurasi dan diverifikasi.',
-          'Kegagalan Google API ditulis ulang menjadi pesan yang bisa ditindaklanjuti — 403 setelah pembacaan berhasil berarti service account dibagikan sebagai Viewer, bukan Editor, dan pesan errornya menyebutkan itu.',
-        ],
-        schema: [
-          'Baris append-only: received_at, measured_at, time_check_local, blood_sugar, unit, notes, sender_id, sender_name, wa_message_id, dan teks pesan mentah.',
-          'Header row dan tab sheet dibuat saat start live pertama, karena spreadsheet baru hanya punya satu tab Sheet1, bukan nama yang diharapkan.',
-        ],
-        challenges: [
-          'Pengiriman duplikat adalah kepastian, bukan edge case: socket WhatsApp yang terhubung ulang memutar ulang riwayat terbaru, yang akan menduplikasi bacaan medis secara diam-diam.',
-          'Tanggal dan waktu adalah bagian tersulit dari format. am/pm yang hilang, penanda bertitik seperti “a.m.”, tanggal yang hilang, atau kata “yesterday” semuanya diselesaikan lewat aturan eksplisit dengan peringatan, dan setiap kasus tercakup dalam test.',
-        ],
-        limitations: [
-          'Penyimpanan dedupe adalah satu file JSON, benar untuk satu proses dan perlu SQLite atau Redis jika lebih dari satu proses berjalan.',
-          'Transportnya adalah klien WhatsApp tidak resmi, karena itu README mendokumentasikan jalur migrasi ke API resmi.',
-          'Proyek berjalan lokal; tidak ada instance yang di-host untuk didemonstrasikan.',
         ],
       },
     },
